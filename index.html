@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+</head>
+<style>
+  .main-div {
+    border: 2px dashed aqua;
+    color: rgb(15, 15, 14);
+    background-color: rgb(134, 154, 163);
+    height: 400px;
+    width: 400px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .buuton-div {
+    display: flex;
+    gap: 30px;
+  }
+
+  .butn-div2 {
+    display: flex;
+    gap: 30px;
+  }
+
+  .btn1 {
+    background-color: transparent;
+    color: rgb(190, 33, 33);
+    border-color: aqua;
+    cursor: pointer;
+  }
+
+  .loading {
+    text-align: center;
+  }
+
+  .butn-div {
+    margin-top: 20px;
+  }
+
+  .time {
+    text-align: center;
+  }
+
+  .stopwatch {
+    text-align: center;
+  }
+
+  .stopwatch-timer {
+    text-align: center;
+  }
+
+  .butn-div2 {
+    display: flex;
+    justify-content: center;
+  }
+
+  .active {
+    background-color: black;
+    color: yellow;
+  }
+</style>
+
+<body>
+
+  <div class="main-div">
+
+    <div>
+     
+      <div class="stopwatch">
+        <h1>Stopwatch</h1>
+      </div>
+      <div class="stopwatch-timer">
+        <h1>
+          00: 00: 00
+        </h1>
+      </div>
+      <div class="butn-div2">
+        <button class="btn1" onclick="timerstart()">Start</button>
+        <button class="btn1" onclick="timerstop()">Stop</button>
+        <button class="btn1" onclick="timerreset()">Reset</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+
+    function timerreset(){
+      clearInterval(startstopinterval)
+      stopstarttime=0
+      updateStopTime(startstopinterval)
+      startstopinterval=null
+    }
+
+    function timerstop(){
+      clearInterval(startstopinterval)
+      startstopinterval=null
+    }
+
+    function formattime(time1) {
+      const hrs = String(Math.floor(time1 / 3600)).padStart(2, "0");
+      const mins = String(Math.floor((time1 % 3600) / 60)).padStart(2, "0");
+      const secs = String(time1 % 60).padStart(2, "0");
+      return `${hrs}:${mins}:${secs}`;
+    }
+
+    let stopstarttime = 0
+    let startstopinterval;
+
+    function updateStopTime() {
+      document.querySelector('.stopwatch-timer>h1').textContent = `${formattime(stopstarttime)}`
+    }
+
+    function timerstart() {
+      if (!startstopinterval) {
+        startstopinterval = setInterval(() => {
+          stopstarttime++
+          updateStopTime(stopstarttime)
+        }, 1000)
+      }
+    }
+
+  
+
+  
+
+
+  </script>
+
+
+</body>
+
+</html>
